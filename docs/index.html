@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="google-site-verification" content="3hDasuT2U5K0nhpHfNkyylVRoDpXdX-oj7uLbA99DQc" />
-<title>小满（Xiaoman）· 资产记录</title>
+<title>小满</title>
 <meta name="description" content="小满（Xiaoman）：隐私优先的多端资产记录应用。Android、Web 与 macOS 桌面，数据默认保存在本机，无需注册或登录即可使用，可选 Google Drive 云备份。">
-<meta property="og:site_name" content="小满（Xiaoman）">
-<meta property="og:title" content="小满（Xiaoman）· 资产记录">
+<meta property="og:site_name" content="小满">
+<meta property="og:title" content="小满 · 资产记录应用">
 <meta property="og:description" content="隐私优先的多端资产记录应用。数据默认保存在本机，可选 Google Drive 云备份。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanyunchenluo.github.io/xiaoman/">
@@ -50,8 +50,9 @@
   }
   .brand { font-size: 22px; font-weight: 700; letter-spacing: .02em; }
   .brand small { display: block; font-size: 12px; font-weight: 500; color: var(--ink2); letter-spacing: .08em; }
-  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
-  h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--lime) 62%); }
+  h1 { font-size: clamp(34px, 7vw, 48px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.01em; }
+  .tagline { font-size: clamp(22px, 4.5vw, 30px); line-height: 1.3; font-weight: 600; margin: 0 0 14px; letter-spacing: -.01em; }
+  .tagline em { font-style: normal; background: linear-gradient(transparent 62%, var(--lime) 62%); }
   .lead { font-size: 17px; color: var(--ink2); margin: 0 0 32px; max-width: 36em; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
   .btn {
@@ -80,9 +81,14 @@
     <div class="brand">小满<small>XIAOMAN</small></div>
   </header>
 
-  <h1>记录你拥有的，<em>每一件东西</em>。</h1>
+  <h1>小满</h1>
+  <p class="tagline">记录你拥有的，<em>每一件东西</em>。</p>
   <p class="lead">小满（Xiaoman）是一款隐私优先的多端资产记录应用：数码、汽车与单车的心愿与持有记录，二手估值、到期提醒、图片备注一应俱全。Android、网页与 macOS 桌面共用同一套数据格式。</p>
   <p class="lead">本页与应用的本地功能都<strong>无需注册或登录</strong>即可使用；Google 登录完全可选，仅用于把备份保存到你自己的 Google Drive。</p>
+
+  <h2>应用用途</h2>
+  <p class="lead" style="margin-bottom:10px">小满用于记录个人拥有的数码产品、汽车、自行车等资产：购买价格、二手估值、持有天数、图片与备注、保修/到期提醒，以及总资产与日均成本统计。用户可以整理分类与标签、查看资产趋势，并通过 <code>.ias</code> 文件导入导出或备份数据。</p>
+  <p class="lead">应用提供 Android、网页版（可安装为 PWA）与 macOS 桌面版，三者共用同一种数据格式。本页面与全部本地功能均<strong>无需注册或登录</strong>；Google 登录完全可选，仅用于把用户主动上传的备份保存到其本人的 Google Drive 应用数据文件夹。</p>
 
   <div class="actions">
     <a class="btn" href="https://github.com/HanYunChenLuo/xiaoman/releases">下载应用</a>
@@ -101,6 +107,11 @@
   <p class="lead" style="margin-bottom:10px">应用提供三个版本：Android 应用、网页版（可安装为 PWA）与 macOS 桌面版，三者共用同一种数据格式。应用不要求注册账号；可选的 Google 登录仅用于把用户主动上传的备份保存到其本人的 Google Drive 应用数据文件夹，应用无法读取该账号 Drive 中的其他文件。</p>
   <p class="lead">Xiaoman is a privacy-first personal asset tracker for Android, the web and macOS. It helps users record the digital devices, cars and bicycles they own or want, including prices, resale estimates, notes, images and expiry reminders. No account is required; Google sign-in is optional and only used to store user-initiated backups in the user's own Google Drive app data folder.</p>
 
+  <h2>Google API 使用与合规</h2>
+  <p class="lead" style="margin-bottom:10px">Google 登录与云备份完全可选。启用后，小满仅使用 <code>drive.appdata</code> 范围访问本应用在你自己 Google Drive 中的应用数据文件夹，用于保存或读取你主动创建的 <code>.ias</code> 备份；应用无法读取该 Drive 中的其他文件。</p>
+  <p class="lead" style="margin-bottom:10px">小满不会出售、出租或共享 Google 用户数据，不将其用于广告、信用评估或 AI 训练；应用不包含 AI 生成功能，不使用 Google API 生成、传播 AI 生成的私密影像（NCII）或其他 AI 内容，并遵守 <a href="https://developers.google.com/terms">Google APIs 服务条款</a>与 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（含 Limited Use 要求）。</p>
+  <p class="lead">应用名称：<strong>小满</strong>（英文名：Xiaoman）。</p>
+
   <h2>相关信息</h2>
   <ul class="links">
     <li><a href="./privacy.html"><span>隐私政策</span><span>→</span></a></li>
@@ -110,7 +121,7 @@
   </ul>
 
   <footer>
-    <p>小满（Xiaoman）· 开源资产记录应用 · 本页最后更新于 2026 年 11 月 26 日</p>
+    <p>小满（Xiaoman）· 开源资产记录应用 · 本页无需登录即可访问 · 最后更新于 2026 年 11 月 30 日</p>
   </footer>
 </div>
 </body>

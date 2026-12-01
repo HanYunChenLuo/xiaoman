@@ -62,7 +62,7 @@ Tauri 通过 `frontendDist: ../../web/dist` 加载 Web 端（编译期嵌入）�
 - 凭据轮换见 README「凭据轮换」：桌面客户端密钥可先加新密钥再删旧；桌面更新签名密钥必须先发过渡版本，不能直接替换。
 - 发版前先运行 `node scripts/check-versions.mjs vX.Y.Z` 校验三端版本一致；release 工作流也会检查。
 - 发布流程：`.github/workflows/release.yml`，推送 `v*` tag 触发；版本只在根目录 `version.json` 维护，Android versionCode 自动推导为 major×10000+minor×100+patch；打 tag 时与 `version.json` 一致即可（`node scripts/check-versions.mjs vX.Y.Z` 校验）。桌面 job 用 `npx @tauri-apps/cli build --target aarch64-apple-darwin` 打包，自行生成 `latest.json`（`darwin-aarch64` 条目，签名取 `.sig`），资源统一命名为 `xiaoman-desktop-aarch64.app.tar.gz` / `.dmg` / `latest.json`；Android job 上传 `xiaoman-android.apk`。
-- 桌面打包：`cd web && npm run build` 后 `cd desktop && npx @tauri-apps/cli@2.12.6 build`（需 `TAURI_SIGNING_PRIVATE_KEY`，本地可 `export TAURI_SIGNING_PRIVATE_KEY=$(cat ~/.tauri/xiaoman-updater.key)`）。`bundle.resources` 包含 `oauth.enc`，缺失时先用 seed 脚本生成（可选，缺失则云同步隐藏）。
+- 桌面打包：`cd web && npm run build` 后 `cd desktop && npx @tauri-apps/cli@2.12.6 build`（需 `TAURI_SIGNING_PRIVATE_KEY`，本地可 `export TAURI_SIGNING_PRIVATE_KEY=$(cat ~/.tauri/xiaoman-updater.key)`）。`bundle.resources` 包含 `oauth.enc`，缺失时先用 seed 脚本生成（可选，缺失则云同步隐藏）。CI 发布签名使用 `APPLE_CERTIFICATE` / `APPLE_CERTIFICATE_PASSWORD` / `APPLE_SIGNING_IDENTITY` secrets；当前为自签名，后续应换 Developer ID 证书并补公证 secrets。
 
 ## 品牌/型号数据
 
@@ -87,7 +87,7 @@ Tauri 通过 `frontendDist: ../../web/dist` 加载 Web 端（编译期嵌入）�
 
 - UI：Android 改 `apps/android/app/src/main/java/com/xiaoman/app/`；Web 改 `web/src/`；桌面仅外壳。
 - 桌面：`frontendDist` 在**编译期**嵌入二进制，改完 Web 后必须 `touch desktop/src-tauri/src/main.rs && cargo build` 再启动，否则运行的是旧前端。凭据文件：`node desktop/scripts/seed-oauth.mjs`（需环境变量 `XIAOMAN_GOOGLE_CLIENT_ID` / `XIAOMAN_GOOGLE_CLIENT_SECRET`），生成 `desktop/src-tauri/oauth.enc`（gitignore）。关闭窗口=隐藏到菜单栏（不退出），托盘左键恢复、菜单「打开小满 / 退出」；macOS 图标按苹果网格留边（1024 画布内 824 圆角方），Dock 大小才与其他应用一致。
-- 桌面稳定签名：本机已导入自签名证书 `Xiaoman Dev Signing`（专用钥匙串 `~/Library/Keychains/xiaoman-signing.keychain-db`，口令文件 `~/Library/Keychains/xiaoman-signing.pass`，0600；均不入库）。`cargo build` 后用 `desktop/scripts/sign-dev.sh` 签 debug 二进制；本地打包用 `desktop/scripts/build-signed.sh`（构建 Web + 传 `--config` 给 Tauri build）。CI/正式分发仍需 Developer ID 签名，否则每次更新后钥匙串会重新询问。
+- 桌面稳定签名：本机已导入自签名证书 `Xiaoman Dev Signing`（专用钥匙串 `~/Library/Keychains/xiaoman-signing.keychain-db`，口令文件 `~/Library/Keychains/xiaoman-signing.pass`，0600；均不入库）。`cargo build` 后用 `desktop/scripts/sign-dev.sh` 签 debug 二进制；本地打包用 `desktop/scripts/build-signed.sh`（构建 Web + 传 `--config` 给 Tauri build）。CI 通过 `APPLE_CERTIFICATE` / `APPLE_CERTIFICATE_PASSWORD` / `APPLE_SIGNING_IDENTITY` secrets 使用同一自签名；**正式分发仍需 Apple Developer ID 证书 + 公证**（`APPLE_ID` / `APPLE_PASSWORD` / `APPLE_TEAM_ID`），否则新用户仍会遇到 Gatekeeper 未公证提示。
 - Web UI 的尺寸与颜色使用 `web/src/style.css` 顶部变量（`--radius-*` / `--space-*` / `--font-*` / 语义色）；新增样式优先引用变量。
 - Web 端已支持主图/备注图片（Canvas 压缩为 JPEG data URL，存 localStorage；随 `.ias` 的 images/ 条目互通，已在 Android 导入验证）与到期时间字段；图片数量/体积受 localStorage 限制。
 - Web 品牌数据会缓存到 localStorage（`xiaoman_brands_v1`），设置页「品牌与型号数据」可通过 GitHub（Contents API，失败回退 raw）拉取最新版本；分类/标签支持重命名与上下移动；到期提醒使用浏览器 Notification（页面打开时检查，需手动授权）；提供 `public/manifest.webmanifest` 支持安装为 PWA。

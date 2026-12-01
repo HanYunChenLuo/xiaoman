@@ -1,7 +1,8 @@
 //! 云备份协议：Google Drive appDataFolder 的请求构造与响应解析。
 //!
-//! 各端只负责 OAuth 授权、token 存储和真正执行 HTTP；请求的 URL/方法/
-//! 头部、文件命名与错误映射统一在这里，保证 Android / Web / 桌面行为一致。
+//! 各端只负责浏览器/回环授权交互、token 存储和真正执行 HTTP；Drive 请求的
+//! URL/方法/头部、文件命名与错误映射统一在这里，Google OAuth 的授权 URL/
+//! 令牌请求与解析在 `oauth.rs`，保证 Android / Web / 桌面行为一致。
 //!
 //! 约定（与 Android 旧实现、Web 端一致的云端契约）：
 //! - 云端文件固定为 appDataFolder 下的 `xiaoman_backup.ias`

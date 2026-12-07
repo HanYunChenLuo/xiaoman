@@ -453,17 +453,23 @@ async fn cloud_download(access_token: String, file_id: String) -> Result<Respons
     Ok(Response::new(bytes))
 }
 
-/// 从菜单栏/托盘恢复主窗口。
+/// 从菜单栏/托盘恢复主窗口（并恢复 Dock 图标）。
 fn show_window(app: &tauri::AppHandle) {
+    #[cfg(target_os = "macos")]
+    let _ = app.set_dock_visibility(true);
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.show();
         let _ = window.set_focus();
     }
 }
 
-/// 关闭窗口时隐藏到菜单栏，而不是退出（Dock 图标保持不动）。
-fn hide_to_tray(window: &tauri::Window) {
-    let _ = window.hide();
+/// 关闭窗口时隐藏到菜单栏，并从 Dock 移除图标（菜单栏应用行为）。
+fn hide_to_tray(app: &tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.hide();
+    }
+    #[cfg(target_os = "macos")]
+    let _ = app.set_dock_visibility(false);
 }
 
 /// 云备份账户（access/refresh token）存 macOS 钥匙串，不落 localStorage。
@@ -540,7 +546,7 @@ fn main() {
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
-                hide_to_tray(window);
+                hide_to_tray(window.app_handle());
             }
         })
         .invoke_handler(tauri::generate_handler![
